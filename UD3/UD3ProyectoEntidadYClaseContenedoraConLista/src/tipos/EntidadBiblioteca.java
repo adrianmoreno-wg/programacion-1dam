@@ -163,23 +163,78 @@ public class EntidadBiblioteca {
 	// 3.
 	
 	public EntidadLibro primeroPendienteRevision(Integer intervalo, Integer margen) {
-		ArrayList<Integer> intervalos = new ArrayList<>();
-		Integer x = intervalo;
 		
-		for (Integer i = 0; i <= libros.size(); i++) {
-			x *= intervalo;
+	 EntidadLibro libroRevision = null;
+	 
+	 for (EntidadLibro libro : libros) {
+		 Integer pagFaltantes = intervalo - libro.getNumPaginas()%intervalo;
+		 if (margen <= pagFaltantes) {
+			 libro = libroRevision;
+			 break;
+		 }
+	 }
+	 return libroRevision;
+	}
+	
+	// 4
+	
+	public Double getCosteTotalRecursivo() {
+		return sumarCostes(0);
+	}
+	
+	private Double sumarCostes(Integer indice) {
+		if (indice >= libros.size()) {
+			return 0.;
 		}
 		
-		for (EntidadLibro libro : libros) {
-			for (Integer i = 0; i <= intervalos.size(); i++) {
-				if (intervalo >= intervalos.get(i) || intervalo <= intervalos.get(i+1)) {
-					if (i >= (i+1)-margen || i <= i+1) {
-						return libro;
-					}
+		Double res = libros.get(indice).getPrecio() + sumarCostes(indice + 1);
+		return res;
+	}
+	
+	// 5
+	
+	public Integer primeraVentanaObjetivo(Integer longitud, Double objetivo) {
+		 
+		Integer total = -1;
+		
+		for (Integer i = 0; i <= libros.size() - longitud ; i++) {
+			for (Integer j = 0; j < longitud; j++) {
+				Double suma =+ libros.get(j).getPrecio();
+				if (suma >= objetivo) {
+					total = i;
+					break;
+				}
+			}
+			
+			if (total != -1) {
+				break;
+			}
+		}
+		
+		return total;
+	}
+	
+	// 6
+	
+	public Boolean alternatesRepairCost(Double threshold) {
+		
+		Boolean itAlternates = true;
+		
+		if (itAlternates == false) {
+			return false;
+		} else {
+			for (Integer i = 1; i < getLibros().size(); i++) {
+				Double backOne = getLibros().get(i-1).getPrecio();
+				Double actual = getLibros().get(i).getPrecio();
+				
+				if ((backOne < threshold && actual >= threshold) 
+						|| (backOne >= threshold) && (actual < threshold)) {
+					
 				}
 			}
 		}
-		return null;
+		
+		return true;
 	}
 	
 	@Override
