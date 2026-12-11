@@ -237,6 +237,26 @@ public class EntidadBiblioteca {
 		return true;
 	}
 	
+	// Ejercicio bien cabron
+	
+	public List<EntidadLibro> dosLibrosConMinimoPaginas(Integer minimo) {
+		
+		List<EntidadLibro> dosLibros = new ArrayList<>();
+		
+		for (EntidadLibro libro1 : libros) {
+			for (EntidadLibro libro2 : libros) {
+				if (libro1.getNumPaginas() + libro2.getNumPaginas() >= minimo
+						&& libro1 != libro2) {
+					dosLibros.add(libro1);
+					dosLibros.add(libro2);
+					break;
+				}				
+			}
+		}
+		
+		return dosLibros;
+	}
+	
 	@Override
 	public String toString() {
 		return "Biblioteca(nombre=" + nombre + ", cantidad de libros=" + libros.size() + ")";
