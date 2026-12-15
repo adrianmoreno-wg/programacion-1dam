@@ -6,47 +6,49 @@ import java.util.List;
 public class Ludoteca {
 
 	private String nombre;
-	private List<Videojuegos> videojuegos;
-	
-	public Ludoteca(String nombre, List<Videojuegos> videojuegos) {
+	private List<Videojuego> videojuegos;
+
+	public Ludoteca(String nombre, List<Videojuego> videojuegos) {
 		this.nombre = nombre;
 		this.videojuegos = videojuegos;
 	}
-	
+
 	public String getNombre() {
 		return nombre;
 	}
-	
-	public List<Videojuegos> getVideojuegos() {
+
+	public List<Videojuego> getVideojuegos() {
 		return new ArrayList<>(videojuegos);
 	}
-	
-	public String buscarVideojuegos(String codigo) {
-		String cod = null;
-		
-		for (Videojuegos v : videojuegos) {
-			if (v.equals(null)) {
-				break;
-			} else if (v.getCodigo().equals(codigo)) {
-				cod = codigo;
-				break;
+
+	public Videojuego buscarVideojuegos(String codigo) {
+		Videojuego cod = null;
+
+		if (codigo != null) {
+			for (Videojuego v : videojuegos) {
+				if (v.getCodigo().equals(codigo)) {
+					cod = v;
+					break;
+				}
 			}
 		}
-		
+
 		return cod;
 	}
-	
-	public Boolean agregarVideojuego(Videojuegos vid) { 
-		if (vid.equals(null)) {
-			return false;
-		} else {
-			videojuegos.add(vid);
-			return true;
+
+	public Boolean agregarVideojuego(Videojuego vid) {
+		Boolean agregar = false;
+
+		if (vid != null && buscarVideojuegos(vid.getCodigo()) == null) {
+			agregar = videojuegos.add(vid);
+			agregar = true;
 		}
+
+		return agregar;
 	}
-	
+
 	public Integer contarVideojuegos() {
 		return videojuegos.size();
 	}
-	
+
 }
